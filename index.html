@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+</head>
+<body>
+    <script>
+        let playerScore = 0; // it defines player score.
+        let computerScore = 0; // it defines computer score.
+        let options = ["Rock", "Paper", "Scissors"]; // it gives options for computer choices.
+        
+        
+        //loop serves playing game 5 times.
+
+
+        for (let round = 1; round <= 5; round++){
+            //getComputerChoice takes random sign in the options list.
+            function getComputerChoice(){
+                return options[Math.floor(Math.random() * options.length)];
+            };
+            
+            // getHumanChoice is taking from userChoice variable and I used toUpperCase, slice, and toLowerCase functions for doing first letter capital then doing other letters lower case.  
+            let userChoice = prompt("What is your hand signals?");
+            function getHumanChoice(HumanSide){
+                if(HumanSide && HumanSide.length > 0){
+                return HumanSide[0].toUpperCase() + HumanSide.slice(1).toLowerCase();
+
+                }
+                return "Undefined!";
+            }
+            // playRound function is helping to find winner with if statements.
+            function playRound(humanChoice, computerChoice){
+            
+                if(humanChoice === "Rock" && computerChoice === "Paper" || humanChoice === "Scissors" && computerChoice === "Rock" || humanChoice === "Paper" && computerChoice === "Scissors"){
+                    return "Computer Win!";
+
+                }
+                else if(humanChoice === "Paper" && computerChoice === "Rock" || humanChoice === "Scissors" && computerChoice === "Paper" || humanChoice === "Rock" && computerChoice === "Scissors" ){
+                    return "Player Win!";
+                };
+                if(humanChoice === computerChoice){
+                    return "It's a tie!";
+                };
+            }
+            // humanSelection, computerSelection, and winner variables is helping to use playGame function.
+            const humanSelection = getHumanChoice(userChoice); 
+            const computerSelection = getComputerChoice();
+            let winner = playRound(humanSelection, computerSelection);
+            
+            
+            //playGame function is helping for increase score.
+            function playGame(){
+                if(winner === "Player Win!"){
+                    playerScore ++;
+                }
+                else if(winner === "Computer Win!") {
+                    computerScore ++;
+                }
+                return winner;
+            }
+            console.log("Round",round); // this gives round count.
+            console.log("Computer choice:", computerSelection); // this gives computer choice each round.
+            console.log("Player Choice:", humanSelection); // this gives player choice each round
+            console.log(playGame()); // for use playGame function.
+                
+            
+
+
+        }
+        
+        // checkEnd function provides that  player score and computer score are checking which score bigger than other then explaining score winner. 
+        function checkEnd(){
+            console.log("Player Score:", playerScore);
+            console.log("Computer Score",computerScore);
+            if(playerScore > computerScore){
+                console.log("Game Over! Player Win!");
+           }
+           else if (computerScore > playerScore){
+                console.log("Game Over! Computer Win!");
+           }
+           else{
+                console.log("Game Over! It's tie!");
+           }
+           return "If you want to play again refresh your webpage :)";
+        }
+        console.log(checkEnd()); // for use checkEnd function.
+
+
+
+                
+
+        
+    </script>
+</body>
+</html>
